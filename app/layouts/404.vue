@@ -10,14 +10,42 @@ function onBack() {
 </script>
 
 <template>
-  <main text="center gray-300 dark:gray-200 18" py="20">
-    <van-icon name="warn-o" size="3em" />
-    <slot />
-
-    <div class="mt-10">
-      <button van-haptics-feedback btn m="3 t8" @click="onBack">
-        {{ $t('error_page.back_btn') }}
-      </button>
-    </div>
+  <main class="not-found">
+    <h1>404</h1>
+    <p>页面不存在或已迁移。</p>
+    <button type="button" @click="onBack">
+      返回
+    </button>
   </main>
 </template>
+
+<style scoped>
+.not-found {
+  min-height: 60vh;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.not-found h1 {
+  margin: 0;
+  font-size: 48px;
+}
+
+.not-found p {
+  margin: 0;
+  color: var(--lxs-text-muted);
+}
+
+.not-found button {
+  margin: 12px auto 0;
+  border: 1px solid var(--lxs-primary);
+  background: var(--lxs-primary);
+  color: #fff;
+  border-radius: 8px;
+  height: 36px;
+  min-width: 96px;
+  cursor: pointer;
+}
+</style>

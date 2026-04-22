@@ -5,5 +5,5 @@ definePageMeta({
 </script>
 
 <template>
-  <div> {{ $t('error_page.txt') }} </div>
+  <div />
 </template>

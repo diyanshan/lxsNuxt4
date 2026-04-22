@@ -1,4 +1,8 @@
-:root:root {
-  --van-primary-color: var(--c-primary);
-  --van-cell-group-inset-padding: 0;
+html.dark {
+  --lxs-bg: #0f172a;
+  --lxs-surface: #111827;
+  --lxs-text: #f3f4f6;
+  --lxs-text-muted: #9ca3af;
+  --lxs-border: #1f2937;
+  --lxs-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
 }

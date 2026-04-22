@@ -1,6 +1,2 @@
-import type { RouteRecordName } from 'vue-router'
-
-/**
- * Use the AppFooter routing whitelist
- */
-export const useAppFooterRouteNames: RouteRecordName[] = ['Home', 'Profile']
+export const protectedRoutePrefixes = ['/user-center']
+export const loginPath = '/user/login'

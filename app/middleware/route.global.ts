@@ -1,6 +1,7 @@
-import useKeepalive from '~/composables/keepalive'
-
 export default defineNuxtRouteMiddleware((to) => {
-  if (to.meta && to.meta.keepalive)
-    useKeepalive().addRoute(to)
+  const appStore = useAppStore()
+  const userStore = useUserStore()
+
+  userStore.hydrateFromCookie()
+  appStore.syncActiveNav(to.path)
 })

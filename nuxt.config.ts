@@ -1,11 +1,9 @@
 import process from 'node:process'
-import { appDescription } from './app/constants/index'
-import preload from './app/utils/preload'
+import { appDescription, appKeywords, appName } from './app/constants/site'
 import { currentLocales } from './i18n/i18n'
 
 export default defineNuxtConfig({
   modules: [
-    '@vant/nuxt',
     '@unocss/nuxt',
     '@nuxtjs/color-mode',
     '@nuxt/eslint',
@@ -16,46 +14,38 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      apiBase: process.env.NUXT_PUBLIC_API_BASE,
+      apiBase: process.env.NUXT_PUBLIC_API_BASE || '/api',
+      lxsApiPrefix: process.env.NUXT_PUBLIC_LXS_API_PREFIX || '/lixiangshu',
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://www.lxzwedu.com',
+      appName,
+    },
+  },
+
+  nitro: {
+    routeRules: {
+      '/api/lixiangshu/**': {
+        proxy: 'https://www.lxzwedu.com/lixiangshu/**',
+      },
     },
   },
 
   css: [
-    './app/styles/vars.css',
-    './app/styles/global.css',
-    './app/styles/default-theme.css',
+    '~/styles/vars.css',
+    '~/styles/global.css',
+    '~/styles/default-theme.css',
   ],
 
   postcss: {
     plugins: {
-      'autoprefixer': {},
-
-      // https://github.com/wswmsword/postcss-mobile-forever
-      'postcss-mobile-forever': {
-        appSelector: '#__nuxt',
-        viewportWidth: 375,
-        maxDisplayWidth: 600,
-        // devtools excluded
-        exclude: /@nuxt/,
-        border: true,
-        // Need to convert fixed selector list
-        rootContainingBlockSelectorList: [
-          '.van-tabbar',
-          '.van-popup',
-          '.van-popup--bottom',
-          '.van-popup--top',
-          '.van-popup--left',
-          '.van-popup--right',
-        ],
-      },
+      autoprefixer: {},
     },
   },
 
   colorMode: {
     classSuffix: '',
-    preference: 'system',
+    preference: 'light',
     fallback: 'light',
-    storageKey: 'nuxt-color-mode',
+    storageKey: 'lxs-color-mode',
   },
 
   i18n: {
@@ -66,25 +56,26 @@ export default defineNuxtConfig({
     },
     langDir: 'locales',
     defaultLocale: 'zh-CN',
-    // Reletive to the i18n directory
     vueI18n: './i18n.config.ts',
   },
 
   app: {
     head: {
-      viewport: 'width=device-width,initial-scale=1,viewport-fit=cover',
+      titleTemplate: `%s - ${appName}`,
+      title: appName,
+      viewport: 'width=device-width, initial-scale=1',
       link: [
         { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
       ],
       meta: [
-        { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
+        { charset: 'utf-8' },
         { name: 'description', content: appDescription },
-        { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' },
-        { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#ffffff' },
-        { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#222222' },
-      ],
-      script: [
-        { innerHTML: preload(), type: 'text/javascript', tagPosition: 'head' },
+        { name: 'keywords', content: appKeywords },
+        { name: 'format-detection', content: 'telephone=no' },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:title', content: appName },
+        { property: 'og:description', content: appDescription },
+        { property: 'og:url', content: 'https://www.lxzwedu.com' },
       ],
     },
   },
@@ -92,14 +83,6 @@ export default defineNuxtConfig({
   vite: {
     build: {
       target: 'esnext',
-    },
-    optimizeDeps: {
-      include: [
-        '@intlify/core-base',
-        '@intlify/shared',
-        '@vue/devtools-core',
-        '@vue/devtools-kit',
-      ],
     },
   },
 
@@ -116,7 +99,6 @@ export default defineNuxtConfig({
   },
 
   features: {
-    // For UnoCSS
     inlineStyles: false,
   },
 

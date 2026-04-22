@@ -15,7 +15,7 @@ export const useAppStore = defineStore('app', () => {
       return
     }
 
-    const matched = topNavItems.find(item => item.path !== '/' && path.startsWith(item.path.replace(/\/auth$/, '')))
+    const matched = topNavItems.find(item => path.startsWith(item.path.replace(/\/auth$/, '')))
     activeNav.value = matched?.key || 'home'
   }
 

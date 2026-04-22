@@ -63,7 +63,7 @@ export default defineNuxtConfig({
     head: {
       titleTemplate: `%s - ${appName}`,
       title: appName,
-      viewport: 'width=device-width, initial-scale=1',
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       link: [
         { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
       ],
@@ -72,10 +72,11 @@ export default defineNuxtConfig({
         { name: 'description', content: appDescription },
         { name: 'keywords', content: appKeywords },
         { name: 'format-detection', content: 'telephone=no' },
+        { name: 'theme-color', content: '#ffffff' },
         { property: 'og:type', content: 'website' },
         { property: 'og:title', content: appName },
         { property: 'og:description', content: appDescription },
-        { property: 'og:url', content: 'https://www.lxzwedu.com' },
+        { property: 'og:url', content: 'https://www.lxzwedu.com/home' },
       ],
     },
   },
